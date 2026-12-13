@@ -1,0 +1,11 @@
+# M1 — Adapter simulator
+
+The headless Node producer runs from `node m1/simulator/server.mjs`. It samples independently, exposes JSON and SSE on port 8787, and delivers real HTTP traffic to the intake with durable replay. See [the API guide](../DEV.md#headless-adapter-api).
+
+The Django page at `/m1/` and the standalone browser file at `m1/templates/m1/simulator.html` share the same simulation. Five virtual adapters report once per simulated minute. A seeded profile makes rehearsals repeatable, including the refrigerator compressor cycle.
+
+The guided AC scenario demonstrates an isolated spike, a sustained drift against an hourly rolling median, a three-reading alert, and recovery after a simulated recommendation. Avoided energy integrates the difference against continued simulated drift.
+
+Django mode queues ticks in IndexedDB and submits them to the M2 measurement intake. The bench shows synthetic readings for all five devices as an operator tool. Household pairing and dashboards are separate modules.
+
+[Module spec](mieruka-m1-adapter-simulator.md) · [Preview](screenshots/simulator.png) · [Recorded demo](screenshots/demo-enregistree.webm)
