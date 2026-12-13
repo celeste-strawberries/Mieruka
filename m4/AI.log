@@ -1,0 +1,24 @@
+# M4 — User space and rewards: status
+
+Updated: 2026-11-21 · App: Mieruka · Team: Zero-Ichi
+
+## Current state
+
+- Django app `m4` is registered in `config/settings.py` and routed at `/m4/`.
+- `views.index` renders the shared placeholder through `kizuna.views.module_page()`.
+- No household screens, live curve, alert screen, rewards formula or feature tests yet.
+
+## Documentation
+
+- Spec: [mieruka-m4-user-space-rewards.md](mieruka-m4-user-space-rewards.md)
+- Source: [mieruka-05-rewards.md](../k-mod/mieruka-05-rewards.md), [mieruka-06-user-space.md](../k-mod/mieruka-06-user-space.md)
+
+## Changes so far
+
+- Scaffolded the app with Django's `startapp` command.
+- Added the app URL configuration and project route.
+- Replaced the generated empty view with the shared placeholder.
+
+## Screenshot
+
+![M4 placeholder](screenshots/placeholder.png)

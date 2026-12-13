@@ -1,0 +1,34 @@
+# M5 — Back office: status
+
+Updated: 2026-11-21 · App: Mieruka · Team: Zero-Ichi
+
+## Decisions
+
+- M5 is reserved for the back office: the administrative side where staff monitor every device, user, usage figure and credit.
+- The STEG aggregated view (k-mod 07) becomes one tab of the back office later, keeping the 10-household minimum.
+- User management lives in M10. Staff sign in with Google (django-allauth) when their email is in `MIERUKA_STAFF_EMAILS`; Django staff passwords still work.
+
+## Current state
+
+- Django app `m5` is registered in `config/settings.py` and routed at `/m5/`.
+- Staff-only pages: overview, devices, users, user detail, alerts and credits (`m5/views.py`, `templates/m5/`).
+- Data comes from the M2 models; `uv run manage.py seed_demo --reset` fills them with simulated households, adapters, readings, alerts and credits.
+- Charts are server-rendered SVG, so the pages work in the Android app without JavaScript.
+- Visitors who are not signed in go to `/m10/`; signed-in accounts without staff rights get a 403 page.
+- On Vercel, every build runs `migrate` and `seed_demo --if-empty` (`[tool.vercel.scripts]` in `pyproject.toml`).
+- Read-only for now: no actions (resolve alert, re-pair adapter, adjust credits) yet.
+- Tests: `m5/tests.py` (access, rendering, filters, kWh calculation).
+
+## Documentation
+
+- Spec: [mieruka-m5-back-office.md](mieruka-m5-back-office.md)
+- Source: [mieruka-07-steg-space.md](../k-mod/mieruka-07-steg-space.md), [M10 spec](../m10/mieruka-m10-user-management.md)
+
+## Changes so far
+
+- Scaffolded the app with Django's `startapp` command and the shared placeholder.
+- 2026-11-21: repurposed M5 from the STEG space to the back office and built the monitoring pages.
+
+## Screenshot
+
+![M5 back office overview](screenshots/back-office.png)
