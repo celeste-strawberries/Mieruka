@@ -1,0 +1,25 @@
+# M1 — Adapter and simulator: status
+
+Updated: 2026-11-21 · App: Mieruka · Team: Zero-Ichi
+
+## Current state
+
+- Django app `m1` is registered in `config/settings.py` and routed at `/m1/`.
+- `views.index` renders the shared placeholder through `kizuna.views.module_page()`.
+- No adapter registry, simulator, scenario buttons, offline buffer, forms or feature tests yet.
+
+## Documentation
+
+- Spec: [mieruka-m1-adapter-simulator.md](mieruka-m1-adapter-simulator.md)
+- Source: [mieruka-01-adapter.md](../k-mod/mieruka-01-adapter.md), [mieruka-08-simulator-demo.md](../k-mod/mieruka-08-simulator-demo.md)
+
+## Changes so far
+
+- Scaffolded the app with Django's `startapp` command.
+- Added the app URL configuration and project route.
+- Replaced the generated empty view with the shared placeholder.
+- Removed the earlier guest chat, reviews and voice-call code (2026-11-21) so M1 matches the other placeholders.
+
+## Screenshot
+
+![M1 placeholder](screenshots/placeholder.png)
