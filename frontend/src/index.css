@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-bg: oklch(0.985 0.002 90);
+  --color-card: oklch(1 0 0);
+  --color-muted: oklch(0.965 0.003 90);
+  --color-line: oklch(0.92 0.004 90);
+  --color-ink: oklch(0.2 0.01 270);
+  --color-ink-2: oklch(0.45 0.01 270);
+  --color-ink-3: oklch(0.6 0.01 270);
+  --color-brand: oklch(0.55 0.21 25);
+  --color-energy: oklch(0.8 0.16 80);
+  --color-good: oklch(0.62 0.15 155);
+  --color-warn: oklch(0.72 0.16 65);
+  --color-bad: oklch(0.6 0.21 25);
+  --color-info: oklch(0.6 0.15 250);
+
+  --color-c1: #2a78d6;
+  --color-c2: #eb6834;
+  --color-c3: #1baf7a;
+  --color-c4: #eda100;
+  --color-c5: #e87ba4;
+  --color-c6: #008300;
+  --color-c7: #6250d6;
+  --color-c8: #e34948;
+  --color-c0: #8b8f97;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-good) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.dark {
+  --color-bg: oklch(0.16 0.005 270);
+  --color-card: oklch(0.2 0.006 270);
+  --color-muted: oklch(0.24 0.006 270);
+  --color-line: oklch(0.28 0.006 270);
+  --color-ink: oklch(0.96 0.003 90);
+  --color-ink-2: oklch(0.75 0.006 270);
+  --color-ink-3: oklch(0.6 0.008 270);
+  color-scheme: dark;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+.recharts-cartesian-grid line { stroke: var(--color-line); }
+.recharts-text { fill: var(--color-ink-3); font-size: 11px; }
+.recharts-tooltip-cursor { fill: color-mix(in oklch, var(--color-ink) 5%, transparent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Energy atlas (Leaflet) — themed with the app tokens */
+.atlas-map.leaflet-container { background: color-mix(in oklch, var(--color-line) 75%, var(--color-muted)); font-family: var(--font-sans); z-index: 0; }
+.atlas-map.picking, .atlas-map.picking .leaflet-interactive { cursor: crosshair; }
+.atlas-map .leaflet-control-attribution { background: color-mix(in oklch, var(--color-card) 85%, transparent); color: var(--color-ink-3); font-size: 10px; }
+.atlas-map .leaflet-control-attribution a { color: var(--color-ink-2); }
+.atlas-map .leaflet-bar a { background: var(--color-card); color: var(--color-ink); border-color: var(--color-line); }
+.atlas-street { stroke: var(--color-card); stroke-width: 5; fill: none; }
+.atlas-building { fill: var(--color-line); fill-opacity: .7; stroke: var(--color-line); stroke-width: 1; }
+.atlas-home { fill: color-mix(in oklch, var(--color-ink-3) 45%, var(--color-card)); fill-opacity: .9; stroke: var(--color-ink-3); stroke-width: 1; }
+.atlas-home.is-selected { fill: color-mix(in oklch, var(--color-good) 35%, var(--color-card)); stroke: var(--color-good); stroke-width: 2.5; }
+.atlas-accuracy { fill: var(--color-info); fill-opacity: .08; stroke: var(--color-info); stroke-width: 1; stroke-dasharray: 4 4; }
+.atlas-pin { display: grid !important; place-items: center; border-radius: 999px; background: var(--color-card); border: 1.5px solid currentColor;
+  font-size: 10px; line-height: 1; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform .15s; }
+.atlas-pin.is-selected { transform-origin: center; outline: 3px solid color-mix(in oklch, currentColor 35%, transparent); outline-offset: 1px; }
+.atlas-economic { color: var(--color-good); }
+.atlas-elevated { color: var(--color-warn); }
+.atlas-high { color: var(--color-bad); }
+.atlas-offline { color: var(--color-c0); }
+.atlas-street-thin { stroke-width: 3; }
+.net-pin { display: flex !important; align-items: center; overflow: visible; }
+.net-bubble { flex: none; display: grid; place-items: center; border-radius: 999px; border: 2px solid var(--color-card);
+  color: white; font: 600 12px/1 var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: 0 2px 8px rgb(0 0 0 / .2); cursor: pointer; transition: transform .15s; }
+.net-bubble:hover { transform: scale(1.08); }
+.net-bubble.is-selected { border-color: var(--color-ink); border-width: 3px; }
+.net-bubble.is-masked { opacity: .5; border-style: dashed; }
+.net-label { margin-left: 6px; white-space: nowrap; font: 600 13px/1 var(--font-sans); color: var(--color-ink);
+  text-shadow: 0 0 3px var(--color-card), 0 0 3px var(--color-card), 0 0 3px var(--color-card); pointer-events: none; }
+.atlas-popup .leaflet-popup-content-wrapper, .atlas-popup .leaflet-popup-tip { background: var(--color-card); color: var(--color-ink); border: 1px solid var(--color-line); }
+.atlas-popup .leaflet-popup-content { margin: 12px 14px; font-family: var(--font-sans); }
+.dark .atlas-tiles { filter: brightness(.7) invert(1) contrast(.9) hue-rotate(200deg) saturate(.35); }

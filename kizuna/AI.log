@@ -1,0 +1,7 @@
+# Kizuna core: status
+
+Updated: 2026-11-21 · App: Mieruka · Team: Zero-Ichi
+
+- Serves the React app built in `assets/app/` (Vite manifest read by `views.spa`) at `/`, `/login` and `/app/…`.
+- `api.py`: auth (login, register, demo accounts), profile, sourced benchmark (`benchmarks.py`), learning progress.
+- The `kizunaserver` command (mDNS for the Android app) is unchanged.
